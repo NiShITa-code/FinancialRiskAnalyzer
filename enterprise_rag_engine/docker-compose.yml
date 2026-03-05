@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  rag-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./raw_data:/app/raw_data
+    networks:
+      - rag-network
+
+  rag-frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://rag-backend:8000/api/v1
+    depends_on:
+      - rag-backend
+    networks:
+      - rag-network
+
+networks:
+  rag-network:
+    driver: bridge

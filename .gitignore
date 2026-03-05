@@ -1,0 +1,21 @@
+# Environments
+venv/
+env/
+.env
+
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs
+.vscode/
+.idea/
+
+# Large Data & Vector DB Directories
+enterprise_rag_engine/chroma_db/
+enterprise_rag_engine/raw_data/
+
+# OS generated files
+.DS_Store
+Thumbs.db
